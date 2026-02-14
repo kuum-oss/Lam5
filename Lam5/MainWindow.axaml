@@ -1,0 +1,32 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ScottPlot="clr-namespace:ScottPlot.Avalonia;assembly=ScottPlot.Avalonia"
+        x:Class="Lam5.MainWindow"
+        Title="Табулювання функций (Mac Optimized)" Height="600" Width="800">
+    <Grid RowDefinitions="Auto, *, *" ColumnDefinitions="*">
+        <!-- Input Panel -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10" Spacing="10">
+            <StackPanel Orientation="Horizontal" Spacing="5">
+                <TextBlock Text="A:" VerticalAlignment="Center"/>
+                <TextBox x:Name="txtA" Width="60" Text="-6"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="5">
+                <TextBlock Text="B:" VerticalAlignment="Center"/>
+                <TextBox x:Name="txtB" Width="60" Text="1"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="5">
+                <TextBlock Text="h:" VerticalAlignment="Center"/>
+                <TextBox x:Name="txtH" Width="60" Text="0.2"/>
+            </StackPanel>
+            <Button Content="Табулювати" Click="OnTabulateClick" Classes="accent"/>
+        </StackPanel>
+
+        <!-- Output Table -->
+        <ScrollViewer Grid.Row="1" Margin="10">
+            <TextBlock x:Name="txtOutput" FontFamily="Monospace"/>
+        </ScrollViewer>
+
+        <!-- Plot -->
+        <ScottPlot:AvaPlot x:Name="avaPlot1" Grid.Row="2" Margin="10"/>
+    </Grid>
+</Window>
